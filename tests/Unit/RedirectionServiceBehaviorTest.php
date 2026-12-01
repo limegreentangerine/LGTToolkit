@@ -1,19 +1,18 @@
 <?php
 
 namespace LgtToolkit\Tests\Unit {
-    require_once dirname(__DIR__, 2) . '/src/Concrete/Entity/Redirection.php';
 
     use Page;
     use Request;
     use Doctrine\ORM\EntityManager;
     use PHPUnit\Framework\TestCase;
     use Doctrine\ORM\EntityRepository;
+    use LgtToolkit\Entity\Redirection;
     use Concrete\Core\Entity\Page\PagePath;
     use PHPUnit\Framework\Attributes\DataProvider;
     use LgtToolkit\Redirections\RedirectionService;
     use Concrete\Core\Database\Connection\Connection;
     use LgtToolkit\Redirections\RedirectionException;
-    use Concrete\Package\LgtToolkit\Entity\Redirection;
 
     final class RedirectionServiceBehaviorTest extends TestCase
     {

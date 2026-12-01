@@ -1,6 +1,6 @@
 <?php
 
-namespace Concrete\Package\LgtToolkit\Entity;
+namespace LgtToolkit\Entity\SupportTicket;
 
 use Doctrine\ORM\Mapping as ORM;
 use ClassKit\Entity\Core\GuidEntity;

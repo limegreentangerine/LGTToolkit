@@ -1,17 +1,16 @@
 <?php
 
 namespace LgtToolkit\Tests\Unit {
-    require_once dirname(__DIR__, 2) . '/src/Concrete/Entity/Redirection.php';
 
     use Page;
     use PHPUnit\Framework\TestCase;
+    use LgtToolkit\Entity\Redirection;
     use Concrete\Core\Application\Application;
     use Symfony\Component\HttpFoundation\Request;
     use PHPUnit\Framework\Attributes\DataProvider;
     use Symfony\Component\HttpFoundation\Response;
     use LgtToolkit\Redirections\RedirectionService;
     use LgtToolkit\Redirections\RedirectionMiddleware;
-    use Concrete\Package\LgtToolkit\Entity\Redirection;
     use Concrete\Core\Http\Middleware\DelegateInterface;
 
     final class RedirectionMiddlewareBehaviorTest extends TestCase

@@ -4,10 +4,10 @@ namespace LgtToolkit\Redirections;
 
 use Page;
 use Request;
+use LgtToolkit\Entity\Redirection;
 use Concrete\Core\Entity\Page\PagePath;
 use Doctrine\ORM\EntityManagerInterface;
 use Concrete\Core\Database\Connection\Connection;
-use Concrete\Package\LgtToolkit\Entity\Redirection;
 
 /**
  * Creates, updates, removes and imports redirections, keeping the destination page's

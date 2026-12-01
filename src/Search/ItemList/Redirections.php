@@ -2,10 +2,10 @@
 
 namespace LgtToolkit\Search\ItemList;
 
+use LgtToolkit\Entity\Redirection;
 use ClassKit\Search\ItemList\ListTrait;
 use Pagerfanta\Adapter\DoctrineDbalAdapter;
 use Concrete\Core\Search\Pagination\Pagination;
-use Concrete\Package\LgtToolkit\Entity\Redirection;
 use Concrete\Core\Search\ItemList\Database\ItemList;
 use Concrete\Core\Application\{ApplicationAwareInterface, ApplicationAwareTrait};
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Concrete\Package\LgtToolkit\Entity;
+namespace LgtToolkit\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use ClassKit\Entity\Core\UpdatedGuidEntity;

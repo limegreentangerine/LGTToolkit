@@ -1,6 +1,6 @@
 <?php
 
-namespace Concrete\Package\LgtToolkit\Entity;
+namespace LgtToolkit\Entity\SupportTicket;
 
 use DateTimeImmutable;
 use Doctrine\ORM\Mapping as ORM;

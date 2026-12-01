@@ -7,7 +7,7 @@ use LgtToolkit\Support\TicketLog;
 use LgtToolkit\Support\TicketCategory;
 use Doctrine\ORM\EntityManagerInterface;
 use Concrete\Core\Http\ResponseFactoryInterface;
-use Concrete\Package\LgtToolkit\Entity\SupportTicket;
+use LgtToolkit\Entity\SupportTicket\SupportTicket;
 use Concrete\Core\Page\Controller\DashboardPageController;
 use Concrete\Package\LgtToolkit\Controller\Search\SupportTickets as SearchController;
 

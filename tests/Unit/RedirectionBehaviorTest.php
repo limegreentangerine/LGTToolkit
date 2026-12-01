@@ -1,11 +1,10 @@
 <?php
 
 namespace LgtToolkit\Tests\Unit {
-    require_once dirname(__DIR__, 2) . '/src/Concrete/Entity/Redirection.php';
     require_once dirname(__DIR__, 2) . '/src/Search/Column/Set/Redirections.php';
 
     use PHPUnit\Framework\TestCase;
-    use Concrete\Package\LgtToolkit\Entity\Redirection;
+    use LgtToolkit\Entity\Redirection;
     use LgtToolkit\Redirections\{CsvParser, PathNormaliser};
     use LgtToolkit\Search\Column\Set\Redirections as RedirectionColumns;
 

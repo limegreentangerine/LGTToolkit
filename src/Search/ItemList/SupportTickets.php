@@ -6,8 +6,8 @@ use LgtToolkit\Support\TicketLog;
 use ClassKit\Search\ItemList\ListTrait;
 use Pagerfanta\Adapter\DoctrineDbalAdapter;
 use Concrete\Core\Search\Pagination\Pagination;
+use LgtToolkit\Entity\SupportTicket\SupportTicket;
 use Concrete\Core\Search\ItemList\Database\ItemList;
-use Concrete\Package\LgtToolkit\Entity\SupportTicket;
 use Concrete\Core\Application\{ApplicationAwareInterface, ApplicationAwareTrait};
 
 class SupportTickets extends ItemList implements ApplicationAwareInterface
