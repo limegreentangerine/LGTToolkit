@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.4] - 2026-12-01
+
+### Fixed
+
+- `lgt_content_side_title` and `lgt_content_site_attribute` edit forms: resolve the rich text editor with `app('editor')` instead of `$this->app`, which is not available in the block form view.
+
 ## [1.1.3] - 2026-12-01
 
 ### Changed
