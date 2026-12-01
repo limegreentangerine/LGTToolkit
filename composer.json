@@ -7,7 +7,10 @@
 	"autoload": {
 		"psr-4": {
 			"LgtToolkit\\": "src/"
-		}
+		},
+		"exclude-from-classmap": [
+			"src/Concrete/"
+		]
 	},
 	"autoload-dev": {
 		"psr-4": {

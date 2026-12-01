@@ -6,7 +6,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 
 /**
- * In-memory SQLite copy of the two queue tables (mirrors the entities in src/Concrete/Entity).
+ * In-memory SQLite copy of the two queue tables (mirrors the entities in src/Entity/SupportTicket).
  */
 trait QueueSchema
 {

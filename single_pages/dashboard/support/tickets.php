@@ -12,7 +12,7 @@ $badgeClass = static fn(string $status): string => match ($status) {
 ?>
 
 <?php if (isset($ticket)) { ?>
-    <?php /** @var Concrete\Package\LgtToolkit\Entity\SupportTicket $ticket */ ?>
+    <?php /** @var LgtToolkit\Entity\SupportTicket\SupportTicket $ticket */ ?>
     <p><a href="<?php echo h($listUrl); ?>">&larr; <?php echo t('All tickets'); ?></a></p>
 
     <h3 class="mb-3">

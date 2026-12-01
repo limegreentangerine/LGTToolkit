@@ -2,8 +2,8 @@
 
 namespace Concrete\Package\LgtToolkit\Controller\SinglePage\Dashboard\LgtToolkit;
 
+use LgtToolkit\Entity\Redirection;
 use Symfony\Component\HttpFoundation\Response;
-use Concrete\Package\LgtToolkit\Entity\Redirection;
 use Concrete\Core\Page\Controller\DashboardPageController;
 use LgtToolkit\Redirections\{CsvParser, RedirectionException, RedirectionService};
 use Concrete\Package\LgtToolkit\Controller\Search\Redirections as SearchController;

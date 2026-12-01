@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.3] - 2026-12-01
+
+### Changed
+
+- Moved the `Redirection`, `SupportTicket`, `SupportTicketQueueItem` and `SupportTicketQueueAttachment` entities from `src/Concrete/Entity` (`Concrete\Package\LgtToolkit\Entity`) to `src/Entity` under the `LgtToolkit\Entity` namespace (support ticket entities in `LgtToolkit\Entity\SupportTicket`).
+
+### Fixed
+
+- Composer no longer warns that classes in `src/Concrete` do not comply with PSR-4: the folder is excluded from Composer's classmap (Concrete's package autoloader loads it).
+
 ## [1.1.2] - 2026-11-24
 
 ### Added
