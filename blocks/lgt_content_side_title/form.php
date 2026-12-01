@@ -16,7 +16,7 @@
     <div class="form-group">
         <?php echo $form->label('content', t('Content:'));?>
         <?php
-            $editor = $this->app->make('editor');
+            $editor = app('editor');
 echo $editor->outputBlockEditModeEditor('content', $content ?? null);
 ?>
     </div>
