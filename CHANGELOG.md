@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.5] - 2026-12-04
+
+### Fixed
+
+- Slideshow: the active pagination item now follows the track's scroll position when it is swiped or scrolled, not only when a pagination item or button is clicked. Works without `scrollend` support.
+- Slideshow: removed a leftover `console.log`.
+
 ## [1.1.4] - 2026-12-01
 
 ### Fixed
