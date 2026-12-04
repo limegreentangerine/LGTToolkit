@@ -43,7 +43,20 @@ class ComponentSlideshow extends HTMLElement {
 
 		this.prevButton.addEventListener('click', this.nextPrevSlide.bind(this));
 		this.nextButton.addEventListener('click', this.nextPrevSlide.bind(this));
-		this.track.addEventListener('scrollend', this.calculateCurrentPage.bind(this));
+		// 'scroll' + rAF rather than 'scrollend' so swipes update the dots live and Safari < 26 works too
+		let ticking = false;
+		this.track.addEventListener(
+			'scroll',
+			() => {
+				if (ticking) return;
+				ticking = true;
+				requestAnimationFrame(() => {
+					ticking = false;
+					this.#syncPageFromScroll();
+				});
+			},
+			{ passive: true }
+		);
 
 		this.#initAutoplay();
 	}
@@ -144,13 +157,35 @@ class ComponentSlideshow extends HTMLElement {
 			this.container.classList.add('component-slideshow__autoplay');
 		}
 
-		console.log('useTimer', this.useTimer);
-
 		if (this.autoplay && this.useTimer) {
 			this.container.classList.add('component-slideshow__autoplay--timer');
 		} else {
 			this.container.classList.remove('component-slideshow__autoplay--timer');
 		}
+	}
+
+	#syncPageFromScroll() {
+		const { scrollLeft, clientWidth, scrollWidth } = this.track;
+		let page;
+
+		// The last page often can't snap to its first slide, so treat "scrolled to the end" as the last page
+		if (scrollLeft + clientWidth >= scrollWidth - 1) {
+			page = this.pages - 1;
+		} else {
+			const position = scrollLeft + (this.slides[0]?.offsetLeft ?? 0);
+			let closest = Infinity;
+			for (let i = 0; i < this.pages; i++) {
+				const distance = Math.abs(this.slides[i * this.perPage].offsetLeft - position);
+				if (distance < closest) {
+					closest = distance;
+					page = i;
+				}
+			}
+		}
+
+		if (page === undefined || page === this.currentPage) return;
+		this.currentPage = page;
+		this.calculateCurrentPage();
 	}
 
 	calculateCurrentPage() {
