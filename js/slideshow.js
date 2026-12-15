@@ -57,6 +57,10 @@ class ComponentSlideshow extends HTMLElement {
 			},
 			{ passive: true }
 		);
+		// A user scroll restarts the autoplay countdown, so the timer can't fire mid-gesture and yank the track elsewhere
+		for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+			this.track.addEventListener(type, () => this.#initAutoplay(), { passive: true });
+		}
 
 		this.#initAutoplay();
 	}
@@ -146,6 +150,8 @@ class ComponentSlideshow extends HTMLElement {
 	}
 
 	#initAutoplay() {
+		// Every dot/arrow click re-runs this; clear the old timer or they stack up and slides skip
+		clearInterval(this.interval);
 		this.interval = null;
 
 		if (this.autoplay) {
