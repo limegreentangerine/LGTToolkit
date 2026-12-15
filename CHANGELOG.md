@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.6] - 2026-12-15
+
+### Fixed
+
+- Slideshow: clicking pagination items or arrows no longer stacks autoplay timers, which made slides skip.
+- Slideshow: a user scroll, swipe, click or key press restarts the autoplay countdown, so autoplay can't move the track mid-gesture.
+
 ## [1.1.5] - 2026-12-04
 
 ### Fixed
