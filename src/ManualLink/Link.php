@@ -4,6 +4,7 @@ namespace LgtToolkit\ManualLink;
 
 use Page;
 use Localization;
+use LgtToolkit\Block\SafeUrl;
 use Concrete\Core\Multilingual\Page\Section\Section;
 
 class Link
@@ -205,7 +206,7 @@ class Link
     public function getPath(): string
     {
         if ($this->getIsExternal(true)) {
-            return $this->getExternalURL();
+            return SafeUrl::filter($this->getExternalURL());
         }
         return $this->getPageLink();
 

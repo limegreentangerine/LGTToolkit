@@ -26,7 +26,7 @@
             <?php foreach ($templates as $template) {
                 $selected = ($pageTemplateID && $template->getPageTemplateID() == $pageTemplateID) ? 'selected' : '';
                 ?>
-                <option value="<?php echo $template->getPageTemplateID(); ?>" <?php echo $selected; ?>><?php echo $template->getPageTemplateName(); ?></option>
+                <option value="<?php echo $template->getPageTemplateID(); ?>" <?php echo $selected; ?>><?php echo h($template->getPageTemplateName()); ?></option>
             <?php } ?>
         </select>
     </div>

@@ -1,7 +1,7 @@
 <?php defined('C5_EXECUTE') or die('Access Denied.'); ?>
 
 <?php if (isset($c) && is_object($c) && $c->isEditMode()) { ?>
-    <div class="ccm-edit-mode-disabled-item"><?php echo t('LGT Video Unavailable in Edit Mode.%s', (isset($video)) ? '(' . $video->getTitle() . ')' : ''); ?></div>
+    <div class="ccm-edit-mode-disabled-item"><?php echo t('LGT Video Unavailable in Edit Mode.%s', (isset($video)) ? '(' . h($video->getTitle()) . ')' : ''); ?></div>
 <?php } elseif (isset($video)) { ?>
     <component-video>
         <section id="<?php echo $bID ?? null; ?>" class="block__lgt-video <?php echo ($this->controller->isSquare()) ? 'lgt-video__square' : ''; ?>">
@@ -11,13 +11,13 @@
                 loop
                 preload="auto"
                 <?php echo ($this->controller->muted()) ? 'muted' : ''; ?>
-                <?php echo (isset($poster)) ? 'poster="' . $poster->getRelativePath() . '"' : ''; ?>
+                <?php echo (isset($poster)) ? 'poster="' . h($poster->getRelativePath()) . '"' : ''; ?>
             >
-                <source src="<?php echo $video->getRelativePath(); ?>" type="<?php echo $video->getMimeType(); ?>" />
+                <source src="<?php echo h($video->getRelativePath()); ?>" type="<?php echo h($video->getMimeType()); ?>" />
             </video>
 
             <?php if ($this->controller->showControls()) { ?>
-                <div class="block__lgt-video--controls" style="--pageThemeColor: <?php echo (isset($c) && $c->getAttribute('case_study_header_colour')) ? $c->getPageController()->getRGBA($c->getAttribute('case_study_header_colour')) : '0,0,0'; ?>">
+                <div class="block__lgt-video--controls" style="--pageThemeColor: <?php echo (isset($c) && $c->getAttribute('case_study_header_colour')) ? h($c->getPageController()->getRGBA($c->getAttribute('case_study_header_colour'))) : '0,0,0'; ?>">
                     <div class="block__lgt-video--controls--play">
                         <i class="bi bi-play-fill"></i>
                     </div>

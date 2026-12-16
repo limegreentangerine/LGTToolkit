@@ -2,16 +2,16 @@
 
 <section id="<?php echo $bID; ?>" class="block__lgt-content-side-title" <?php echo $background; ?>>
     <div class="container">
-        <div class="row <?php echo isset($gutter_size) ? $gutter_size : ''; ?> <?php echo isset($content_spacing) ? $content_spacing : ''; ?> <?php echo isset($content_arrangement) ? $content_arrangement : ''; ?> <?php echo isset($content_alignment) ? $content_alignment : ''; ?>">
-            <div class="col-12 col-lg-<?php echo isset($size_title) ? $size_title : 12; ?>">
-                <h3><?php echo isset($title) ? $title : ''; ?></h3>
+        <div class="row <?php echo isset($gutter_size) ? h($gutter_size) : ''; ?> <?php echo isset($content_spacing) ? h($content_spacing) : ''; ?> <?php echo isset($content_arrangement) ? h($content_arrangement) : ''; ?> <?php echo isset($content_alignment) ? h($content_alignment) : ''; ?>">
+            <div class="col-12 col-lg-<?php echo isset($size_title) ? (int) $size_title : 12; ?>">
+                <h3><?php echo isset($title) ? h($title) : ''; ?></h3>
             </div>
 
-            <div class="col-12 col-lg-<?php echo isset($size_content) ? $size_content : 12; ?>">
+            <div class="col-12 col-lg-<?php echo isset($size_content) ? (int) $size_content : 12; ?>">
                 <?php echo isset($content) ? $content : ''; ?>
 
                 <?php if (isset($page) && is_object($page)) { ?>
-                    <a href="<?php echo $page->getCollectionLink(); ?>" class="btn btn-primary"><?php echo isset($buttonText) ? $buttonText : t('Learn more'); ?></a>
+                    <a href="<?php echo h($page->getCollectionLink()); ?>" class="btn btn-primary"><?php echo isset($buttonText) ? h($buttonText) : t('Learn more'); ?></a>
                 <?php } ?>
             </div>
         </div>

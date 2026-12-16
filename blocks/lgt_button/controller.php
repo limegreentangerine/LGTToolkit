@@ -6,6 +6,7 @@ defined('C5_EXECUTE') or die('Access Denied.');
 
 use File;
 use Page;
+use LgtToolkit\Block\SafeUrl;
 use Concrete\Core\Block\BlockController;
 
 class Controller extends BlockController
@@ -160,7 +161,7 @@ class Controller extends BlockController
             }
         }
 
-        $this->set('link', $link);
+        $this->set('link', SafeUrl::filter((string) $link) ?: '#');
 
         // Generate Style
         $styles = ['btn'];

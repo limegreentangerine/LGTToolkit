@@ -1,7 +1,7 @@
-<section class="lgt-section" style="<?php echo (isset($colors)) ? $colors : ''; ?>">
+<section class="lgt-section" style="<?php echo (isset($colors)) ? h($colors) : ''; ?>">
     <div class="container">
-        <div class="row <?php echo (isset($gutter)) ? $gutter : ''; ?> <?php echo (isset($columnArrangement)) ? $columnArrangement : ''; ?> <?php echo (isset($horizontalAlignment)) ? $horizontalAlignment : ''; ?> <?php echo (isset($verticalAlignment)) ? $verticalAlignment : ''; ?>">
-            <div class="col-12 col-lg-<?php echo (isset($imageColumnSize)) ? $imageColumnSize : 12; ?>">
+        <div class="row <?php echo (isset($gutter)) ? h($gutter) : ''; ?> <?php echo (isset($columnArrangement)) ? h($columnArrangement) : ''; ?> <?php echo (isset($horizontalAlignment)) ? h($horizontalAlignment) : ''; ?> <?php echo (isset($verticalAlignment)) ? h($verticalAlignment) : ''; ?>">
+            <div class="col-12 col-lg-<?php echo (isset($imageColumnSize)) ? (int) $imageColumnSize : 12; ?>">
                 <?php if (isset($mediaFile) && $mediaFile) {
                     $approvedVersion = $mediaFile->getApprovedVersion();
                     $mime = $approvedVersion->getMimeType();
@@ -19,26 +19,26 @@
                                 } else {
                                     ?>
                             <video class="lgt-section__media" playsinline autoplay loop muted preload>
-                                <source src="<?php echo $mediaFile->getRelativePath(); ?>" type="<?php echo $mime; ?>" />
+                                <source src="<?php echo h($mediaFile->getRelativePath()); ?>" type="<?php echo h($mime); ?>" />
                             </video>
                         <?php } ?>
                     </div>
                 <?php } ?>
             </div>
 
-            <div class="col-12 col-lg-<?php echo (isset($contentColumnSize)) ? $contentColumnSize : 12; ?>">
+            <div class="col-12 col-lg-<?php echo (isset($contentColumnSize)) ? (int) $contentColumnSize : 12; ?>">
                 <?php if (isset($title) && strlen($title) > 0) { ?>
-                    <<?php echo (isset($headingClass)) ? $headingClass : 'h3'; ?> class="lgt-section__title"><?php echo $title; ?></<?php echo (isset($headingClass)) ? $headingClass : 'h3'; ?>>
+                    <<?php echo (isset($headingClass)) ? $headingClass : 'h3'; ?> class="lgt-section__title"><?php echo h($title); ?></<?php echo (isset($headingClass)) ? $headingClass : 'h3'; ?>>
                 <?php } ?>
 
                 <?php if (isset($content) && strlen($content) > 0) { ?>
-                    <div class="lgt-section__content <?php echo (isset($contentSize)) ? $contentSize : ''; ?>"><?php echo $content; ?></div>
+                    <div class="lgt-section__content <?php echo (isset($contentSize)) ? h($contentSize) : ''; ?>"><?php echo $content; ?></div>
                 <?php } ?>
 
                 <?php if (isset($linkUrl) && strlen($linkUrl) > 0) { ?>
                     <div class="lgt-section__link">
-                        <a href="<?php echo $linkUrl; ?>" class="<?php echo (isset($buttonSize)) ? $buttonSize : ''; ?> <?php echo (isset($buttonStyle)) ? $buttonStyle : 'btn btn-primary'; ?>" target="<?php echo $target; ?>">
-                            <?php echo (isset($linkText)) ? $linkText : t('Learn more'); ?>
+                        <a href="<?php echo h($linkUrl); ?>" class="<?php echo (isset($buttonSize)) ? h($buttonSize) : ''; ?> <?php echo (isset($buttonStyle)) ? h($buttonStyle) : 'btn btn-primary'; ?>" target="<?php echo h($target); ?>">
+                            <?php echo (isset($linkText)) ? h($linkText) : t('Learn more'); ?>
                         </a>
                     </div>
                 <?php } ?>

@@ -2,7 +2,7 @@
 
 <?php if (isset($video)) { ?>
     <?php if (isset($c) && is_object($c) && $c->isEditMode()) { ?>
-        <div class="ccm-edit-mode-disabled-item"><?php echo t('LGT Video Unavailable in Edit Mode. (%s)', $video->getTitle()); ?></div>
+        <div class="ccm-edit-mode-disabled-item"><?php echo t('LGT Video Unavailable in Edit Mode. (%s)', h($video->getTitle())); ?></div>
     <?php } else { ?>
         <div class="container">
             <section id="<?php echo $bID; ?>" class="block__lgt-video <?php echo (isset($square) && $square === true) ? 'lgt-video__square' : ''; ?>">
@@ -11,11 +11,11 @@
                     playsinline
                     loop
                     preload="auto"
-                    <?php echo ($poster) ? 'poster="' . $poster->getRelativePath() . '"' : ''; ?>
+                    <?php echo ($poster) ? 'poster="' . h($poster->getRelativePath()) . '"' : ''; ?>
                     <?php echo ($muted) ? 'muted' : ''; ?>
                     <?php echo ($controls) ? 'controls' : ''; ?>
                 >
-                    <source src="<?php echo $video->getRelativePath(); ?>" type="<?php echo $video->getMimeType(); ?>" />
+                    <source src="<?php echo h($video->getRelativePath()); ?>" type="<?php echo h($video->getMimeType()); ?>" />
                 </video>
             </section>
         </div>

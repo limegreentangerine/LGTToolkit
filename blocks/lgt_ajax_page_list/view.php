@@ -8,10 +8,10 @@
                     class="btn btn-primary lgt__ajax-page-list--load-more"
                     data-bid="<?php echo $bID; ?>"
                     data-page="1"
-                    data-cid="<?php echo $parent_cID ?? ((isset($c)) ? $c->getCollectionID() : \Page::getHomePageID()); ?>"
-                    data-template="<?php echo $ajaxTemplateHandle ?? 'default'; ?>"
+                    data-cid="<?php echo (int) ($parent_cID ?? ((isset($c)) ? $c->getCollectionID() : \Page::getHomePageID())); ?>"
+                    data-template="<?php echo h($ajaxTemplateHandle ?? 'default'); ?>"
                 >
-                    <?php echo $buttonText ?? t('Load more'); ?>
+                    <?php echo h($buttonText ?? t('Load more')); ?>
                 </button>
             </div>
         </div>

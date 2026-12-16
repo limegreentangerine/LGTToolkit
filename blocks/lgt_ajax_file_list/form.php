@@ -18,7 +18,7 @@ echo (string) $form->select('fsID', $this->controller->getFileSets(), $fsID ?? n
                 <?php foreach ($ajaxTemplates as $key => $value) {
                     $selected = (isset($ajaxTemplateHandle) && $key == $ajaxTemplateHandle) ? 'selected' : '';
                     ?>
-                    <option value="<?php echo $key; ?>" <?php echo $selected; ?>><?php echo $value; ?></option>
+                    <option value="<?php echo $key; ?>" <?php echo $selected; ?>><?php echo h($value); ?></option>
                 <?php } ?>
             </select>
             <div class="help-block"><?php echo t('Templates for ajax responses can be found in <code>%s</code>', $ajaxTemplatePath); ?></div>
