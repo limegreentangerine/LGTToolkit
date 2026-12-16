@@ -7,6 +7,7 @@ defined('C5_EXECUTE') or die('Access Denied.');
 use File;
 use Page;
 use LgtToolkit\Block\SafeUrl;
+use LgtToolkit\Block\LinkType;
 use Concrete\Core\Block\BlockController;
 
 class Controller extends BlockController
@@ -100,7 +101,7 @@ class Controller extends BlockController
                 }
                 break;
             default:
-                return SafeUrl::filter($this->linkContent);
+                return LinkType::normaliseUrl(SafeUrl::filter($this->linkContent));
                 break;
         }
 

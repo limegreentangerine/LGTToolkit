@@ -134,4 +134,30 @@ final class BlockOutputSafetyTest extends TestCase
         self::assertSame('', $link->setExternalURL('javascript:alert(1)//http://')->getPath());
         self::assertSame('https://example.com', $link->setExternalURL('https://example.com')->getPath());
     }
+
+    public function testManualNavResolvesLinkTypes(): void
+    {
+        \File::$byId = [5 => new \File(5)];
+        $link = (new Link())->setIsExternal(0)->setFileID(5)->setExternalURL('https://vimeo.com/1');
+
+        $link->setLinkType('file');
+        self::assertSame('https://example.com/download_file/5', $link->getPath());
+        self::assertSame('_self', $link->getTarget());
+
+        $link->setLinkType('vimeo');
+        self::assertSame('https://vimeo.com/1', $link->getPath());
+        self::assertSame('_blank', $link->getTarget());
+
+        \File::$byId = [];
+    }
+
+    public function testManualNavLinksWithoutATypeUseIsExternal(): void
+    {
+        $link = (new Link())->setLinkType(null)->setExternalURL('https://example.com');
+
+        self::assertSame('https://example.com', $link->setIsExternal(1)->getPath());
+        self::assertSame('_blank', $link->getTarget());
+        self::assertSame('internal', $link->setIsExternal(0)->getLinkType());
+        self::assertSame('_self', $link->getTarget());
+    }
 }

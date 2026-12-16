@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.2.0] - 2026-12-16
+
+### Added
+
+- Button, Content w/ Side Title and Manual Nav: choose a link type (Internal, External, File Download, Youtube Video or Vimeo Video), as in the Section block. The shared rules are in `LgtToolkit\Block\LinkType`.
+- Button: the Page Anchor list includes anchors inside stacks.
+
+### Changed
+
+- Button, Content w/ Side Title and Manual Nav: the link type sets the target, as in Section. Internal and file links open in the same tab; external, YouTube and Vimeo links open in a new one.
+- Button: removed the "Open in new Window" checkbox.
+
+### Fixed
+
+- Button: the Page Anchor link type never appeared, because it looked for the wrong block handle.
+- Button: a previously selected page no longer overrides a chosen file.
+- Section: external links typed without `http://` no longer become broken relative links. Existing blocks are fixed without re-saving.
+- Button and Manual Nav: links starting with `/`, `#` or `?` no longer have `http://` added when saved. Manual Nav also accepts `mailto:` and `tel:` links.
+- Anchor Menu: no longer drops anchors that share a position number with another area or stack.
+- Anchor Menu: no longer crashes when the page references a deleted stack.
+
+### Upgrade note
+
+- Run the package upgrade: Content w/ Side Title and Manual Nav have new database columns, and saving a Manual Nav fails without them.
+- Existing buttons with internal or file links used to open in a new tab and now open in the same tab.
+- Anchor menus that were dropping anchors will now show them, and anchors in stacks may change position.
+- Custom Content w/ Side Title templates that only use `$page` need updating to use `$link` and `$target` to show the new link types.
+
 ## [1.1.7] - 2026-12-16
 
 ### Security

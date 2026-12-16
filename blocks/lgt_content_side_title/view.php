@@ -10,8 +10,8 @@
             <div class="col-12 col-lg-<?php echo isset($size_content) ? (int) $size_content : 12; ?>">
                 <?php echo isset($content) ? $content : ''; ?>
 
-                <?php if (isset($page) && is_object($page)) { ?>
-                    <a href="<?php echo h($page->getCollectionLink()); ?>" class="btn btn-primary"><?php echo isset($buttonText) ? h($buttonText) : t('Learn more'); ?></a>
+                <?php if (!empty($link)) { ?>
+                    <a href="<?php echo h($link); ?>" class="btn btn-primary" target="<?php echo h($target ?? '_self'); ?>"><?php echo isset($buttonText) ? h($buttonText) : t('Learn more'); ?></a>
                 <?php } ?>
             </div>
         </div>

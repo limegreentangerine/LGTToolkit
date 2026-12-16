@@ -26,14 +26,16 @@ echo $editor->outputBlockEditModeEditor('content', $content ?? null);
 <fieldset>
     <legend><?php echo t('Link'); ?></legend>
 
-    <?php if (isset($ps)) { ?>
-        <div class="form-group">
-            <?php
-        echo $form->label('link_cID', t('Page'));
-        echo $ps->selectPage('link_cID', $link_cID ?? null);
-        ?>
-        </div>
-    <?php } ?>
+    <?php
+    View::element('link_type_fields', [
+        'linkTypes' => ['' => t('Choose link type...')] + LgtToolkit\Block\LinkType::options(),
+        'linkType' => $link_type ?? '',
+        'pageField' => 'link_cID',
+        'cID' => $link_cID ?? null,
+        'externalUrl' => $external_url ?? null,
+        'fID' => $fID ?? null,
+    ], 'lgt_toolkit');
+?>
 
     <div class="form-group">
         <?php

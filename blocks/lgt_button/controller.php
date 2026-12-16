@@ -4,9 +4,10 @@ namespace Concrete\Package\LgtToolkit\Block\LgtButton;
 
 defined('C5_EXECUTE') or die('Access Denied.');
 
-use File;
 use Page;
 use LgtToolkit\Block\SafeUrl;
+use LgtToolkit\Block\LinkType;
+use Concrete\Core\Page\Stack\Stack;
 use Concrete\Core\Block\BlockController;
 
 class Controller extends BlockController
@@ -62,12 +63,20 @@ class Controller extends BlockController
     {
         $anchors = [];
         $c = Page::getCurrentPage();
-        $blocks = $c->getBlocks();
 
-        foreach ($blocks as $block) {
-            if ($block->getBlockTypeHandle() == 'anchor_target') {
-                $instance = $block->getInstance();
-                $anchors['#' . $instance->target] = '#' . $instance->target;
+        foreach ($c->getBlocks() as $block) {
+            $blocks = [$block];
+
+            if ($block->getBlockTypeHandle() == 'core_stack_display') {
+                $stack = Stack::getByID($block->getInstance()->getStackID());
+                $blocks = $stack ? $stack->getBlocks() : [];
+            }
+
+            foreach ($blocks as $b) {
+                if ($b->getBlockTypeHandle() == 'lgt_anchor_target') {
+                    $target = '#' . $b->getInstance()->target;
+                    $anchors[$target] = $target;
+                }
             }
         }
 
@@ -76,11 +85,7 @@ class Controller extends BlockController
 
     public function getLinkTypes()
     {
-        $types = [
-            'internal' => 'Another Page',
-            'external' => 'External URL',
-            'file' => 'File',
-        ];
+        $types = LinkType::options();
 
         if (count($this->getAnchors()) > 0) {
             $types['anchor'] = 'Page Anchor';
@@ -89,38 +94,17 @@ class Controller extends BlockController
         return $types;
     }
 
-    public function add()
-    {
-        $this->set('ps', $this->app->make('helper/form/page_selector'));
-        $this->set('al', $this->app->make('helper/concrete/asset_library'));
-    }
-
-    public function edit()
-    {
-        $this->set('ps', $this->app->make('helper/form/page_selector'));
-        $this->set('al', $this->app->make('helper/concrete/asset_library'));
-    }
-
     public function save($args)
     {
         $args['full_width'] = (isset($args['full_width']) && $args['full_width'] != '') ? $args['full_width'] : 0;
-        $args['new_window'] = (isset($args['new_window'])) ? 1 : 0;
-        $args['is_external'] = (isset($args['is_external']) && $args['is_external'] != '') ? $args['is_external'] : (($args['link_type'] == 'external') ? 1 : 0);
+        $args['link_type'] ??= empty($args['is_external']) ? LinkType::INTERNAL : LinkType::EXTERNAL;
+        $isUrl = LinkType::isUrl($args['link_type']);
+        // Not used by this block's view, kept for site templates that read them.
+        $args['new_window'] = $isUrl ? 1 : 0;
+        $args['is_external'] = $isUrl ? 1 : 0;
 
-        if ($args['is_external'] == 1) {
-            $needles = ['http://', 'https://', 'mailto:', 'tel:'];
-            $found = false;
-
-            foreach ($needles as $needle) {
-                if (stripos($args['external_url'], $needle) !== false) {
-                    $found = true;
-                    break;
-                }
-            }
-
-            if (!$found) {
-                $args['external_url'] = 'http://' . $args['external_url'];
-            }
+        if ($isUrl) {
+            $args['external_url'] = LinkType::normaliseUrl($args['external_url']);
         }
 
         parent::save($args);
@@ -128,40 +112,15 @@ class Controller extends BlockController
 
     public function view()
     {
-        // Generate link
-        $link = '';
-        if ($this->is_external == 0) {
-            if ($this->page_cID > 0) {
-                $page = Page::getByID($this->page_cID);
-                if (!$page->isError()) {
-                    $link = $page->getCollectionLink();
-                }
-            }
-        } elseif ($this->is_external == 1) {
-            $link = $this->external_url;
-        }
+        // Blocks saved before link types existed only have is_external.
+        $linkType = $this->link_type ?: ($this->is_external ? LinkType::EXTERNAL : LinkType::INTERNAL);
 
-        // new link logic - Lee: 15/06/2020
-        if (strlen($link) < 1) {
-            $link = '#';
-            if ($this->link_type == 'internal') {
-                $page = Page::getByID($this->page_cID);
-                if (is_object($page) && !$page->isError()) {
-                    $link = $page->getCollectionLink();
-                }
-            } elseif ($this->link_type == 'external') {
-                $link = $this->external_url;
-            } elseif ($this->link_type == 'file') {
-                $file = File::getByID($this->fID);
-                if (is_object($file) && !$file->isError()) {
-                    $link = $file->getDownloadUrl();
-                }
-            } elseif ($this->link_type == 'anchor') {
-                $link = $this->anchor;
-            }
-        }
+        $link = $linkType === 'anchor'
+            ? SafeUrl::filter($this->anchor)
+            : LinkType::url($linkType, $this->page_cID, $this->fID, $this->external_url);
 
-        $this->set('link', SafeUrl::filter((string) $link) ?: '#');
+        $this->set('link', $link ?: '#');
+        $this->set('target', LinkType::target($linkType));
 
         // Generate Style
         $styles = ['btn'];

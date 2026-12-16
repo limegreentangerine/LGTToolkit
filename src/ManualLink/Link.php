@@ -4,7 +4,7 @@ namespace LgtToolkit\ManualLink;
 
 use Page;
 use Localization;
-use LgtToolkit\Block\SafeUrl;
+use LgtToolkit\Block\LinkType;
 use Concrete\Core\Multilingual\Page\Section\Section;
 
 class Link
@@ -14,7 +14,9 @@ class Link
     protected string $title;
     protected int $linkCID;
     protected bool $isExternal;
-    protected string $externalUrl;
+    protected string $externalUrl = '';
+    protected ?string $linkType = null;
+    protected int $fileID = 0;
     protected int $sortOrder;
 
     /**
@@ -142,6 +144,46 @@ class Link
     }
 
     /**
+     * Get the value of linkType. Links saved before link types existed only have isExternal.
+     */
+    public function getLinkType(): string
+    {
+        return $this->linkType ?: ($this->getIsExternal(true) ? LinkType::EXTERNAL : LinkType::INTERNAL);
+    }
+
+    /**
+     * Set the value of linkType
+     *
+     * @return self
+     */
+    public function setLinkType(?string $linkType)
+    {
+        $this->linkType = $linkType;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of fileID
+     */
+    public function getFileID(): int
+    {
+        return $this->fileID;
+    }
+
+    /**
+     * Set the value of fileID
+     *
+     * @return self
+     */
+    public function setFileID(int $fileID)
+    {
+        $this->fileID = $fileID;
+
+        return $this;
+    }
+
+    /**
      * Get the value of sortOrder
      */
     public function getSortOrder()
@@ -205,11 +247,13 @@ class Link
      */
     public function getPath(): string
     {
-        if ($this->getIsExternal(true)) {
-            return SafeUrl::filter($this->getExternalURL());
-        }
-        return $this->getPageLink();
+        $linkType = $this->getLinkType();
 
+        if ($linkType === LinkType::INTERNAL) {
+            return $this->getPageLink();
+        }
+
+        return LinkType::url($linkType, 0, $this->getFileID(), $this->getExternalURL());
     }
 
     /**
@@ -219,6 +263,6 @@ class Link
      */
     public function getTarget(): string
     {
-        return ($this->getIsExternal(true)) ? '_blank' : '_self';
+        return LinkType::target($this->getLinkType());
     }
 }
