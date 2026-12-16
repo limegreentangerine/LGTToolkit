@@ -25,19 +25,19 @@ class Controller extends BlockController
                 $blockController = $block->getController();
                 $target = $blockController->target;
                 $name = (isset($blockController->linkText) && strlen($blockController->linkText) > 0) ? $blockController->linkText : $th->unhandle($target);
-                $navigation[$block->getBlockDisplayOrder()] = [
+                $navigation[] = [
                     'target' => $target,
                     'name' => $name,
                 ];
             } elseif ($block->getBlockTypeHandle() == 'core_stack_display') {
                 $stackId = $block->getInstance()->getStackID();
                 $stack = Stack::getByID($stackId);
-                foreach ($stack->getBlocks() as $b) {
+                foreach ($stack ? $stack->getBlocks() : [] as $b) {
                     if ($b->getBlockTypeHandle() == 'lgt_anchor_target') {
                         $blockController = $b->getController();
                         $target = $blockController->get('target');
                         $name = (isset($blockController->linkText) && strlen($blockController->get('linkText')) > 0) ? $blockController->get('linkText') : $th->unhandle($target);
-                        $navigation[$b->getBlockDisplayOrder()] = [
+                        $navigation[] = [
                             'target' => $target,
                             'name' => $name,
                         ];
@@ -45,8 +45,6 @@ class Controller extends BlockController
                 }
             }
         }
-
-        ksort($navigation);
 
         return $navigation;
     }

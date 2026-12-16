@@ -4,7 +4,9 @@ namespace Concrete\Package\LgtToolkit\Block\LgtManualNav;
 
 defined('C5_EXECUTE') or die('Access Denied.');
 
+use File;
 use Page;
+use LgtToolkit\Block\LinkType;
 use Concrete\Core\Legacy\BlockRecord;
 use Concrete\Core\Block\BlockController;
 use LgtToolkit\ManualLink\Link as NavLink;
@@ -54,13 +56,15 @@ class Controller extends BlockController
         $r = $db->executeQuery($q, $v);
         foreach ($r as $row) {
             $db->executeQuery(
-                'INSERT INTO `btLgtManualNavLinks` (`bID`, `title`, `page_cID`, `is_external`, `external_url`, `sort_order`) VALUES (?, ?, ?, ?, ?, ?)',
+                'INSERT INTO `btLgtManualNavLinks` (`bID`, `title`, `page_cID`, `is_external`, `external_url`, `link_type`, `fID`, `sort_order`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     $newBlockID,
                     $row['title'],
                     $row['page_cID'],
                     $row['is_external'],
                     $row['external_url'],
+                    $row['link_type'],
+                    $row['fID'],
                     $row['sort_order'],
                 ],
             );
@@ -102,40 +106,23 @@ class Controller extends BlockController
 
         if (array_key_exists('sort_order', $args)) {
             foreach ($args['sort_order'] as $k => $v) {
-                if ($args['page_cID'][$k] > 0) {
-                    $page = Page::getByID($args['page_cID'][$k]);
-                } else {
-                    $page = false;
-                }
-
-                if ($args['is_external'][$k] == 1) {
-                    $page_cID = 0;
-                    $needles = ['http://', 'https://'];
-                    $found = false;
-
-                    foreach ($needles as $needle) {
-                        if (stripos($args['external_url'][$k], $needle) !== false) {
-                            $found = true;
-                            break;
-                        }
-                    }
-
-                    if (!$found) {
-                        $external_url = 'http://' . $args['external_url'][$k];
-                    } else {
-                        $external_url = $args['external_url'][$k];
-                    }
-                } else {
-                    $page_cID = $args['page_cID'][$k];
-                    $external_url = '';
-                }
+                $linkType = $args['link_type'][$k] ?? (empty($args['is_external'][$k]) ? LinkType::INTERNAL : LinkType::EXTERNAL);
+                $isUrl = LinkType::isUrl($linkType);
+                $page_cID = $linkType === LinkType::INTERNAL ? (int) $args['page_cID'][$k] : 0;
+                $fID = $linkType === LinkType::FILE ? (int) $args['fID'][$k] : 0;
+                $external_url = $isUrl ? LinkType::normaliseUrl($args['external_url'][$k]) : '';
 
                 if (strlen($args['title'][$k]) > 0) {
                     $title = $args['title'][$k];
                 } else {
+                    $page = $page_cID > 0 ? Page::getByID($page_cID) : null;
+                    $file = $fID > 0 ? File::getByID($fID) : null;
+
                     if ($page) {
                         $title = $page->getCollectionName();
-                    } elseif ($args['is_external'][$k] == 1) {
+                    } elseif ($file) {
+                        $title = $file->getTitle();
+                    } elseif ($external_url !== '') {
                         $title = $external_url;
                     } else {
                         $title = 'Link';
@@ -146,12 +133,14 @@ class Controller extends BlockController
                     $this->bID,
                     $title,
                     $page_cID,
-                    $args['is_external'][$k],
+                    $isUrl ? 1 : 0,
                     $external_url,
+                    $linkType,
+                    $fID,
                     $args['sort_order'][$k],
                 ];
 
-                $q = 'INSERT INTO `btLgtManualNavLinks` (`bID`, `title`, `page_cID`, `is_external`, `external_url`, `sort_order`) VALUES (?, ?, ?, ?, ?, ?)';
+                $q = 'INSERT INTO `btLgtManualNavLinks` (`bID`, `title`, `page_cID`, `is_external`, `external_url`, `link_type`, `fID`, `sort_order`) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
                 $db->executeQuery($q, $temp_args);
             }
         }
@@ -183,6 +172,8 @@ class Controller extends BlockController
                 $link->setLinkCID($row['page_cID']);
                 $link->setIsExternal($row['is_external']);
                 $link->setExternalURL($row['external_url']);
+                $link->setLinkType($row['link_type']);
+                $link->setFileID((int) $row['fID']);
                 $link->setSortOrder($row['sort_order']);
 
                 $links->add($link);

@@ -51,35 +51,19 @@
 <fieldset>
     <legend><?php echo t('Link'); ?></legend>
 
-    <div class="form-group">
-        <select name="link_type" data-select="feature-link-type" class="form-control">
-            <?php foreach ($this->controller->getLinkTypes() as $value => $name) { ?>
-                <option value="<?php echo $value; ?>" <?php echo (isset($link_type) && $link_type == $value) ? 'selected="selected"' : ''?>><?php echo $name; ?></option>
-            <?php } ?>
-        </select>
-    </div>
-
-    <?php if (isset($ps)) { ?>
-        <div data-select-contents="feature-link-type-internal" class="form-group" <?php echo isset($link_type) && $link_type == 'internal' ? '' : 'style="display:none;"'; ?>>
-            <?php
-    echo $form->label('page_cID', t('Choose Page:'));
-        echo $ps->selectPage('page_cID', isset($page_cID) && $page_cID > 0 ? $page_cID : false);
-        ?>
-        </div>
-    <?php } ?>
-
-    <div data-select-contents="feature-link-type-external" class="form-group" <?php echo isset($link_type) && $link_type == 'external' ? '' : 'style="display:none;"'; ?>>
-        <?php echo $form->label('external_url', t('URL')); ?>
-        <?php echo $form->text('external_url', $external_url ?? null); ?>
-    </div>
-
-    <div data-select-contents="feature-link-type-file" class="form-group" <?php echo isset($link_type) && $link_type == 'file' ? '' : 'style="display:none;"'; ?>>
-        <?php echo $form->label('fID', t('File')); ?>
-        <?php echo $al->file('fID', 'fID', t('Choose File'), $fID ?? null); ?>
-    </div>
+    <?php
+    View::element('link_type_fields', [
+        'linkTypes' => $this->controller->getLinkTypes(),
+        'linkType' => ($link_type ?? '') ?: (empty($is_external) ? 'internal' : 'external'),
+        'pageField' => 'page_cID',
+        'cID' => $page_cID ?? null,
+        'externalUrl' => $external_url ?? null,
+        'fID' => $fID ?? null,
+    ], 'lgt_toolkit');
+?>
 
     <?php if (count($this->controller->getAnchors()) > 0) { ?>
-        <div data-select-contents="feature-link-type-anchor" class="form-group" <?php echo isset($link_type) && $link_type == 'anchor' ? '' : 'style="display:none;"'; ?>>
+        <div data-link-types="anchor" class="form-group" style="display: none;">
             <?php echo $form->label('anchor', t('Anchor')); ?>
             <?php
             $anchors = array_merge(['' => 'Choose anchor...' ], $this->controller->getAnchors());
@@ -87,42 +71,4 @@
         ?>
         </div>
     <?php } ?>
-
-    <div class="form-group">
-        <div class="form-check">
-            <input type="checkbox" class="form-check-input" name="new_window" id="new_window" value="1" <?php echo (isset($new_window) && $new_window) ? 'checked="checked"' : '' ?> />
-            <label for="new_window" class="form-check-label"><?php echo t('Open in new Window'); ?></label>
-        </div>
-    </div>
-
 </fieldset>
-
-
-
-<script type="text/javascript">
-$(function() {
-    $('select[data-select=feature-link-type]').on('change', function() {
-        if ($(this).val() == 'external') {
-            $('div[data-select-contents=feature-link-type-internal]').hide();
-            $('div[data-select-contents=feature-link-type-external]').show();
-            $('div[data-select-contents=feature-link-type-file]').hide();
-            $('div[data-select-contents=feature-link-type-anchor]').hide();
-        } else if ($(this).val() == 'file') {
-            $('div[data-select-contents=feature-link-type-internal]').hide();
-            $('div[data-select-contents=feature-link-type-external]').hide();
-            $('div[data-select-contents=feature-link-type-file]').show();
-            $('div[data-select-contents=feature-link-type-anchor]').hide();
-        } else if ($(this).val() == 'anchor') {
-            $('div[data-select-contents=feature-link-type-internal]').hide();
-            $('div[data-select-contents=feature-link-type-external]').hide();
-            $('div[data-select-contents=feature-link-type-file]').hide();
-            $('div[data-select-contents=feature-link-type-anchor]').show();
-        } else {
-            $('div[data-select-contents=feature-link-type-internal]').show();
-            $('div[data-select-contents=feature-link-type-external]').hide();
-            $('div[data-select-contents=feature-link-type-file]').hide();
-            $('div[data-select-contents=feature-link-type-anchor]').hide();
-        }
-    }).trigger('change');
-});
-</script>

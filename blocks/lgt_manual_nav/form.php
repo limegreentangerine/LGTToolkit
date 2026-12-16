@@ -54,16 +54,11 @@
 
             lgtManualNavBlock.on('change', 'select[data-field=entry-link-select]', function() {
                 var container = $(this).closest('.ccm-lgt-manual-nav-entry-<?php echo $bID ?? 0; ?>');
-                switch (parseInt($(this).val())) {
-                    case 1:
-                        container.find('div[data-field=entry-link-page-selector]').removeClass('link-type-show');
-                        container.find('div[data-field=entry-link-url]').addClass('link-type-show');
-                        break;
-                    default:
-                        container.find('div[data-field=entry-link-url]').removeClass('link-type-show');
-                        container.find('div[data-field=entry-link-page-selector]').addClass('link-type-show');
-                        break;
-                }
+                var type = $(this).val();
+
+                container.find('[data-link-types]').each(function() {
+                    $(this).toggleClass('link-type-show', $(this).attr('data-link-types').split(' ').indexOf(type) !== -1);
+                });
             });
 
             <?php if (isset($rows)) { ?>
@@ -71,7 +66,8 @@
                 <?php foreach ($rows as $row) { ?>
                     lgtManualNavBlock.append(_templateLink({
                         title: '<?php echo addslashes(h($row['title'])); ?>',
-                        is_external: '<?php echo $row['is_external']; ?>',
+                        link_type: '<?php echo h($row['link_type'] ?: ($row['is_external'] ? 'external' : 'internal')); ?>',
+                        fID: <?php echo (int) $row['fID']; ?>,
                         external_url: '<?php echo addslashes(h($row['external_url'])); ?>',
                         sort_order: '<?php echo $row['sort_order']; ?>'
                     }));
@@ -83,6 +79,7 @@
 
             <?php } ?>
 
+            lgtManualNavBlock.find('concrete-file-input').parent().concreteVue({ context: 'cms' });
             doSortCount();
             lgtManualNavBlock.find('select[data-field=entry-link-select]').trigger('change');
 
@@ -90,7 +87,8 @@
                 var thisModal = $(this).closest('.ui-dialog-content');
                 lgtManualNavBlock.append(_templateLink({
                     title: '',
-                    is_external: 0,
+                    link_type: 'internal',
+                    fID: 0,
                     page_cID: '',
                     external_url: '',
                     sort_order: ''
@@ -111,6 +109,7 @@
                 newLink.find('div[data-field=entry-link-page-selector-select]').concretePageSelector({
                     'inputName': '<?php echo $view->field('page_cID'); ?>[]'
                 });
+                newLink.find('concrete-file-input').parent().concreteVue({ context: 'cms' });
                 doSortCount();
             });
 
@@ -150,20 +149,28 @@
 
             <div class="form-group" >
                 <label class="control-label"><?php echo t('Link'); ?></label>
-                <select data-field="entry-link-select" name="is_external[]" class="form-control" style="width: 60%">
-                    <option value="0" <% if (is_external == 0) { %>selected<% } %>><?php echo t('Another Page'); ?></option>
-                    <option value="1" <% if (is_external == 1) { %>selected<% } %>><?php echo t('External URL'); ?></option>
+                <select data-field="entry-link-select" name="link_type[]" class="form-control" style="width: 60%">
+                    <?php foreach (LgtToolkit\Block\LinkType::options() as $value => $name) { ?>
+                        <option value="<?php echo h($value); ?>" <% if (link_type === '<?php echo h($value); ?>') { %>selected<% } %>><?php echo h($name); ?></option>
+                    <?php } ?>
                 </select>
             </div>
 
-            <div data-field="entry-link-page-selector" class="form-group link-type link-type-show">
+            <div data-field="entry-link-page-selector" data-link-types="internal" class="form-group link-type link-type-show">
                 <label class="control-label"><?php echo t('Choose Page:'); ?></label>
                 <div data-field="entry-link-page-selector-select"></div>
             </div>
 
-            <div data-field="entry-link-url" class="form-group link-type">
+            <div data-field="entry-link-url" data-link-types="external youtube vimeo" class="form-group link-type">
                 <label class="control-label"><?php echo t('URL:'); ?></label>
                 <input class="form-control ccm-input-text" type="text" name="<?php echo $view->field('external_url'); ?>[]" value="<%=external_url%>" />
+            </div>
+
+            <div data-link-types="file" class="form-group link-type">
+                <label class="control-label"><?php echo t('File:'); ?></label>
+                <div>
+                    <concrete-file-input :file-id="<%=fID%>" choose-text="<?php echo h(t('Choose File')); ?>" input-name="<?php echo $view->field('fID'); ?>[]"></concrete-file-input>
+                </div>
             </div>
 
             <button type="button" class="btn btn-sm btn-default ccm-edit-link ccm-edit-link-<?php echo $bID ?? 0; ?>" data-link-close-text="<?php echo t('Collapse'); ?>" data-link-edit-text="<?php echo t('Edit'); ?>"><?php echo t('Edit'); ?></button>

@@ -5,6 +5,7 @@ namespace Concrete\Package\LgtToolkit\Block\LgtContentSideTitle;
 defined('C5_EXECUTE') or die('Access Denied.');
 
 use Page;
+use LgtToolkit\Block\LinkType;
 use Concrete\Core\Block\BlockController;
 use Concrete\Core\Editor\LinkAbstractor;
 
@@ -15,9 +16,21 @@ class Controller extends BlockController
     protected $btInterfaceWidth = 800;
     protected $btInterfaceHeight = 600;
     protected int $link_cID;
+    // Nullable because blocks saved before these columns existed hold NULL.
+    protected ?string $link_type = null;
+    protected ?string $external_url = null;
+    protected ?int $fID = null;
     protected string $content;
     protected string $hex_background;
     protected string $gutter_size;
+
+    /**
+     * Blocks saved before link types existed only have a page.
+     */
+    protected function getLinkType(): string
+    {
+        return $this->link_type ?? ($this->link_cID > 0 ? LinkType::INTERNAL : '');
+    }
 
     public function getBlockTypeName()
     {
@@ -85,13 +98,12 @@ class Controller extends BlockController
     public function add()
     {
         $this->set('color', $this->app->make('helper/form/color'));
-        $this->set('ps', $this->app->make('helper/form/page_selector'));
     }
 
     public function edit()
     {
         $this->set('color', $this->app->make('helper/form/color'));
-        $this->set('ps', $this->app->make('helper/form/page_selector'));
+        $this->set('link_type', $this->getLinkType());
         $this->set('content', LinkAbstractor::translateFromEditMode($this->content));
     }
 
@@ -112,13 +124,24 @@ class Controller extends BlockController
 
         $this->set('gutter_size', $gutter_size);
         $this->set('background', $background);
-        $this->set('page', $this->getPage());
+        $linkType = $this->getLinkType();
+        $this->set('link', LinkType::url($linkType, $this->link_cID, (int) $this->fID, $this->external_url));
+        $this->set('target', LinkType::target($linkType));
+        // Not used by this block's view, kept for site templates that link to $page.
+        $this->set('page', $linkType === LinkType::INTERNAL ? $this->getPage() : false);
         $this->set('content', LinkAbstractor::translateFrom($this->content));
     }
 
     public function save($args)
     {
         $args['link_cID'] = $args['link_cID'] != '' ? $args['link_cID'] : 0;
+
+        if (isset($args['link_type']) && $args['link_type'] !== LinkType::INTERNAL) {
+            $args['link_cID'] = 0;
+        }
+
+        $args['fID'] = (int) ($args['fID'] ?? 0);
+        $args['external_url'] = LinkType::normaliseUrl($args['external_url'] ?? '');
         $args['content'] = LinkAbstractor::translateTo($args['content']);
 
         parent::save($args);

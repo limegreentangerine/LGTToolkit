@@ -184,6 +184,31 @@ namespace {
         }
     }
 
+    if (!class_exists('File', false)) {
+        class File
+        {
+            /** @var array<int, File> */
+            public static array $byId = [];
+
+            public function __construct(public int $fID = 1, public bool $error = false) {}
+
+            public static function getByID(int $fID): ?self
+            {
+                return self::$byId[$fID] ?? null;
+            }
+
+            public function isError(): bool
+            {
+                return $this->error;
+            }
+
+            public function getDownloadURL(): string
+            {
+                return 'https://example.com/download_file/' . $this->fID;
+            }
+        }
+    }
+
     if (!class_exists('Request', false)) {
         class Request
         {

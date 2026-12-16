@@ -16,6 +16,11 @@
             <unsigned/>
             <default value="0"/>
         </field>
+        <field name="link_type" type="string" size="255" />
+        <field name="external_url" type="text"/>
+        <field name="fID" type="integer">
+            <unsigned/>
+        </field>
         <field name="buttonText" type="string" size="255" />
         <field name="size_title" type="integer">
             <unsigned/>
