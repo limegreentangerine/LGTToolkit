@@ -9,8 +9,8 @@
                 <ul class="anchor-nav__list">
                     <?php foreach ($navigation as $link) { ?>
                         <li class="anchor-nav__item">
-                            <a href="#<?php echo $link['target']; ?>" class="anchor-nav__link">
-                                <?php echo $link['name']; ?>
+                            <a href="#<?php echo h($link['target']); ?>" class="anchor-nav__link">
+                                <?php echo h($link['name']); ?>
                             </a>
                         </li>
                     <?php } ?>

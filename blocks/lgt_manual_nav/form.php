@@ -72,7 +72,7 @@
                     lgtManualNavBlock.append(_templateLink({
                         title: '<?php echo addslashes(h($row['title'])); ?>',
                         is_external: '<?php echo $row['is_external']; ?>',
-                        external_url: '<?php echo $row['external_url']; ?>',
+                        external_url: '<?php echo addslashes(h($row['external_url'])); ?>',
                         sort_order: '<?php echo $row['sort_order']; ?>'
                     }));
 

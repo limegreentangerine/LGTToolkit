@@ -99,7 +99,7 @@ class Controller extends BlockController
     {
         // Create background colour
         if (strlen($this->hex_background) > 0) {
-            $background = ' style="background-color: #' . ltrim($this->hex_background, '#') . '"';
+            $background = ' style="background-color: #' . h(ltrim($this->hex_background, '#')) . '"';
         } else {
             $background = '';
         }

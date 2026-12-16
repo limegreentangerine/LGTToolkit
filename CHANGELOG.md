@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.7] - 2026-12-16
+
+### Security
+
+- Blocks: escape plain-text values (titles, names, button text, links, file names, colours and style classes) in the block views, Video templates, and Ajax page/file list cards. Rich text fields are unchanged.
+- Section, Button and Manual Nav: only output links that are relative or use http, https, mailto or tel, so `javascript:` links are dropped. The check is in `LgtToolkit\Block\SafeUrl`.
+- Section: the title size can only produce `h1` to `h6`, falling back to `h3`.
+- Manual Nav edit form: escape saved external URLs before printing them into JavaScript.
+
+### Upgrade note
+
+- HTML typed into plain text fields, such as Blockquote quotes, titles and button text, now displays as text.
+
 ## [1.1.6] - 2026-12-15
 
 ### Fixed

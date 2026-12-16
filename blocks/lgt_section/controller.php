@@ -6,6 +6,7 @@ defined('C5_EXECUTE') or die('Access Denied.');
 
 use File;
 use Page;
+use LgtToolkit\Block\SafeUrl;
 use Concrete\Core\Block\BlockController;
 
 class Controller extends BlockController
@@ -99,7 +100,7 @@ class Controller extends BlockController
                 }
                 break;
             default:
-                return $this->linkContent;
+                return SafeUrl::filter($this->linkContent);
                 break;
         }
 
@@ -159,7 +160,8 @@ class Controller extends BlockController
         $this->set('gutter', 'g-' . $this->gutterSize);
 
         // heading size
-        $this->set('headingClass', sprintf('h%s', $this->titleSize));
+        $titleSize = (int) $this->titleSize;
+        $this->set('headingClass', 'h' . ($titleSize >= 1 && $titleSize <= 6 ? $titleSize : 3));
     }
 
     public function save($args)

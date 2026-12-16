@@ -6,7 +6,7 @@
             <div class="row mb-5">
                 <div class="col-12">
                     <?php if (isset($title) && strlen($title) > 0) { ?>
-                        <h4><?php echo $title; ?></h4>
+                        <h4><?php echo h($title); ?></h4>
                     <?php } ?>
                     <?php echo $content ?? ''; ?>
                 </div>
@@ -20,7 +20,7 @@
                     $fileTitle = (is_array($file) && isset($file['title'])) ? $file['title'] : $file->getTitle();
                     ?>
                     <div class="col-12 col-lg-4">
-                        <img src="<?php echo $filePath; ?>" class="img-fluid" alt="<?php echo $fileTitle; ?>" />
+                        <img src="<?php echo h($filePath); ?>" class="img-fluid" alt="<?php echo h($fileTitle); ?>" />
                     </div>
                 <?php } ?>
             </div>

@@ -13,8 +13,8 @@
 
                     <?php foreach ($tree as $value => $name) { ?>
                         <li class="list-inline-item">
-                            <button data-topic-id="<?php echo $value; ?>">
-                                <?php echo t($name); ?>
+                            <button data-topic-id="<?php echo h($value); ?>">
+                                <?php echo h(t($name)); ?>
                             </button>
                         </li>
                     <?php } ?>
