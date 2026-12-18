@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.1] - 2026-12-18
+
+### Fixed
+
+- Section: an empty file or page ID no longer causes a type error. `getFile()` and `getPage()` return `false` when no ID is set.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added
