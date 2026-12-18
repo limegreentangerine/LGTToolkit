@@ -62,8 +62,11 @@ class Controller extends BlockController
         }
     }
 
-    protected function getFile(int $fID)
+    protected function getFile(int|string|null $fID)
     {
+        if ($fID === null || $fID === '') {
+            return false;
+        }
         $file = File::getByID($fID);
         if ($file && !$file->isError()) {
             return $file;
@@ -72,9 +75,12 @@ class Controller extends BlockController
         return false;
     }
 
-    protected function getPage(int $cID)
+    protected function getPage(int|string|null $cID)
     {
-        $page = Page::getByID($cID);
+        if ($cID === null || $cID === '') {
+            return false;
+        }
+        $page = Page::getByID((int) $cID);
 
         if (is_object($page) && !$page->isError()) {
             return $page;
